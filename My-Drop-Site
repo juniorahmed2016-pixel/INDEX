@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      color: #ff4d6d;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-around;
+    }
+
+    button {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes-button {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .no-button {
+      background-color: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💘</h1>
+    <div class="buttons">
+      <button class="yes-button" onclick="handleYesClick()">Yes</button>
+      <button class="no-button" onclick="handleNoClick()">No</button>
+    </div>
+  </div>
+
+  <script>
+    let messageIndex = 0;
+    const messages = [
+      "Are you sure? 😢",
+      "Think again 💔",
+      "Come on 🥺",
+      "Don’t break my heart 😭",
+      "Last chance 😳"
+    ];
+
+    function handleNoClick() {
+      const noBtn = document.querySelector(".no-button");
+      const yesBtn = document.querySelector(".yes-button");
+
+      noBtn.textContent = messages[messageIndex];
+      messageIndex = (messageIndex + 1) % messages.length;
+
+      const size = parseFloat(getComputedStyle(yesBtn).fontSize);
+      yesBtn.style.fontSize = (size * 1.3) + "px";
+    }
+
+    function handleYesClick() {
+      document.body.innerHTML = `
+        <div style="
+          height:100
